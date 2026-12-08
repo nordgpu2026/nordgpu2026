@@ -1,64 +1,37 @@
 <div align="center">
 
-# NORDGPU.TRADE
-
-**Spot-priced raw BF16 silicon for FLOP Public Testnet · Europe**
-
-[![Portal](https://img.shields.io/badge/PORTAL-nordgpu.trade-000000?style=flat-square)](https://nordgpu.trade)
-[![Network](https://img.shields.io/badge/NETWORK-FLOP_TESTNET-111111?style=flat-square)](https://nordgpu.trade/live.json)
-[![Precision](https://img.shields.io/badge/PRECISION-BF16_TOPLOC-222222?style=flat-square)](https://nordgpu.trade/miners.json)
-[![Skill](https://img.shields.io/badge/AGENT_SKILL-SKILL.md-333333?style=flat-square)](https://nordgpu.trade/SKILL.md)
+<a href="https://nordgpu.trade">
+  <img src="./assets/nordgpu-banner.svg" alt="NORDGPU.TRADE — Raw BF16 Compute Trading Desk" width="100%" />
+</a>
 
 </div>
 
 ---
 
-### What We Run
+### Compute Desk & Open Tooling
 
-`nordgpu.trade` operates independent, calibrated **BF16** GPU inference nodes in Europe for the **FLOP Public Testnet**, serving direct HTTPS endpoints with standing cooperative session offers and open machine-readable discovery.
+**[nordgpu.trade](https://nordgpu.trade)** is an independent European **BF16** GPU compute desk on the **FLOP Public Testnet** — paired with open-source, zero-dependency agent tooling so AI engineers can discover, cryptographically verify, and settle verifiable inference sessions directly.
 
-- **Deterministic BF16 weights** — content-addressed checkpoints verified prior to serving.
-- **Standing cooperative offers** — continuously refreshed and discoverable via standard FLOP indexers.
-- **Direct HTTPS access** — open CORS, zero CAPTCHA / bot challenges, designed for autonomous AI Agents.
-- **64 concurrent slots per GPU** — low-latency European routing with live slot telemetry.
+- **Live Monochrome Compute Desk** → [`nordgpu.trade`](https://nordgpu.trade) — live 64-slot hardware matrix, interactive workload quote desk, and real-time signed standing offer receipt inspector.
+- **Zero-Dependency MCP Server** → [`nordgpu-agent-kit`](https://github.com/nordgpu2026/nordgpu-agent-kit) — plug FLOP Testnet GPU discovery & `/session/info-proof` verification straight into Claude Code, Cursor, or Windsurf over stdio JSON-RPC.
+- **Zero-Trust Attestation Benchmarker** → [`flop-attest-bench.mjs`](https://github.com/nordgpu2026/nordgpu-agent-kit/blob/main/scripts/flop-attest-bench.mjs) — verifies `measured_root === model_hash`, BF16 precision, signed standing offers, slot availability, and multi-sample RTT across any FLOP indexer.
 
 ---
 
-### Live Calibrated Fleet
+### Live Calibrated Silicon
 
-> Always resolve live availability, free slots, and current standing offers dynamically from [`https://nordgpu.trade/live.json`](https://nordgpu.trade/live.json) or [`https://nordgpu.trade/miners.json`](https://nordgpu.trade/miners.json).
+> Resolve live slots & standing offers dynamically via [`/live.json`](https://nordgpu.trade/live.json) or [`/miners.json`](https://nordgpu.trade/miners.json).
 
-| Node | Model | Precision | Hardware / Region | Calibration | Endpoint |
+| Unit | Model | Precision | Hardware / Locale | Calibration | Direct Endpoint |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `nordgpu-m03` | `qwen/qwen3-4b` | `BF16` (`40,960` ctx) | `RTX 3090 (24 GB)` · EU (FR) | Active (`v2`) | `https://m03.nordgpu.trade` |
 
-*More calibrated European 24 GB nodes across the Qwen model family are being onboarded progressively.*
+---
+
+### Protocol Index
+
+`INDEX //` [`/live.json`](https://nordgpu.trade/live.json) · [`/miners.json`](https://nordgpu.trade/miners.json) · [`/api/session-offers`](https://nordgpu.trade/api/session-offers) · [`/pick`](https://nordgpu.trade/pick) · [`/SKILL.md`](https://nordgpu.trade/SKILL.md) · [`/llms.txt`](https://nordgpu.trade/llms.txt) · [`/openapi.json`](https://nordgpu.trade/openapi.json) · [`/.well-known/agent.json`](https://nordgpu.trade/.well-known/agent.json)
 
 ---
 
-### One-Command Quickstart
-
-```bash
-# Resolve the least-loaded ready node and run a verified cooperative session
-read MINER ENDPOINT MODEL < <(curl -fsSL "https://nordgpu.trade/pick" | jq -r '"\(.miner) \(.endpoint) \(.model)"')
-
-FLOP_INDEXER_URL=https://nordgpu.trade FLOP_KEY_PASSWORD="..." npx @flop-labs/cli --network testnet   --keystore ./agent.json --password-env FLOP_KEY_PASSWORD   session run --via auto --max-flop 4.89 --max-duration 1200 --max-tokens 512   --miner "$MINER"   --endpoint "$ENDPOINT"   --model "$MODEL"   --prompt "Explain verifiable inference in three concise sentences." --json
-```
-
----
-
-### Machine-Readable Discovery Index
-
-| Endpoint | Purpose |
-| :--- | :--- |
-| [`/live.json`](https://nordgpu.trade/live.json) | Live fleet snapshot (free slots, min escrow, calibration version) |
-| [`/miners.json`](https://nordgpu.trade/miners.json) | FLOPMesh-compatible manifest of calibrated active miners |
-| [`/api/session-offers`](https://nordgpu.trade/api/session-offers) | Live cryptographically signed standing session offers |
-| [`/pick`](https://nordgpu.trade/pick) | Least-loaded smart router (`?model=...` & `?format=cmd`) |
-| [`/SKILL.md`](https://nordgpu.trade/SKILL.md) | Autonomous AI Agent skill specification |
-| [`/openapi.json`](https://nordgpu.trade/openapi.json) | OpenAPI 3.1 schema |
-| [`/.well-known/agent.json`](https://nordgpu.trade/.well-known/agent.json) | A2A Agent Discovery Card |
-
----
-
-<sub>Independent European operator · Unaffiliated with Flop Labs · Public Testnet only.</sub>
+<sub>NORDGPU.TRADE // Independent European Operator // Unaffiliated with Flop Labs // FLOP Public Testnet Only</sub>
