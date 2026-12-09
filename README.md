@@ -24,7 +24,8 @@
 
 | Unit | Model | Precision | Hardware / Locale | Calibration | Direct Endpoint |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `nordgpu-m03` | `qwen/qwen3-4b` | `BF16` (`40,960` ctx) | `RTX 3090 (24 GB)` · EU (FR) | Active (`v2`) | `https://m03.nordgpu.trade` |
+| `nordgpu-01` | `qwen/qwen3-4b` | `BF16` (`40,960` ctx) | `RTX 3090 (24 GB)` · EU (FR) | Active (`v2`) | `https://01.nordgpu.trade` |
+| `nordgpu-02` | `qwen/qwen3-14b` | `BF16` (`40,960` ctx) | `RTX 6000 Ada (48 GB)` · EU (DE) | Active (`v1`) | `https://02.nordgpu.trade` |
 
 ---
 
